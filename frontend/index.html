@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" suppressHydrationWarning>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nexus AI — Agentic RAG Workspace</title>
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem("nexus-theme") || "system";
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const resolved = saved === "system" ? (prefersDark ? "dark" : "light") : saved;
+          if (resolved === "dark") {
+            document.documentElement.classList.add("dark");
+          }
+        } catch {
+          // Ignore storage access failures in restricted contexts.
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
